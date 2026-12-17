@@ -57,6 +57,15 @@
 <li><strong>Older versions.</strong> Versions before build 223 could also route to ElevenLabs, Deepgram, AssemblyAI, Groq, SiliconFlow, pyannoteAI, Google Gemini and Volcengine Ark. Those routes were switched off on 2026-12-07, and the gateway no longer accepts those versions.</li>
 </ul>
 
+<h3>Mainland China</h3>
+<p>When the app determines that you are in mainland China — from your App Store country or region, or, until that is known, from your device's region setting — the following applies and takes precedence over anything different above:</p>
+<ul>
+<li><strong>Transcription only.</strong> In mainland China the Enhanced Cloud Service provides transcription only: transcription after a recording and live transcription while you record. Translation, cleanup, summaries, titles, Session Assist (including its optional OpenRouter switch), “Ask about this recording”, automatic speaker naming and the other cloud text-model features are not offered in mainland China. You can still use on-device processing, or a provider you set up with your own API key (see below).</li>
+<li><strong>Where your audio goes.</strong> When you use the Enhanced Cloud Service, recording audio (together with the prompt or term list you have set, if any) goes from your device to a gateway operated by the developer on a server in mainland China (Shanghai, Tencent Cloud), <code>scritto-cloud.jason25417.cn</code>, which forwards it to <strong>Alibaba Cloud Model Studio (Bailian), Beijing</strong> for processing. This gateway connects only to Alibaba Cloud Model Studio and to Apple's sign-in service, and to no other provider. It stores no audio and no text; what it keeps is the same as described under “What the gateway keeps” above, stored on that server in Shanghai and separate from the records of the gateway used outside mainland China (the Cloudflare Worker).</li>
+<li><strong>Your own API keys.</strong> Cloud engines you set up with your own API key remain available in mainland China. Their data goes directly from your device to the provider you chose (which may be outside mainland China), under that provider's own privacy policy, and does not pass through the developer's gateway.</li>
+<li><strong>On-device processing.</strong> On-device transcription and on-device speech detection (which finds the parts that contain speech before cloud transcription) run on your device; that data does not leave your device.</li>
+</ul>
+
 <h3>Calendar access (optional)</h3>
 <p>If you grant calendar access, the app reads event names for the time of your recording, only to suggest a session name. This information stays on your device.</p>
 
@@ -107,6 +116,15 @@
 <li><strong>额度。</strong>每位用户有每日、每周和每月的额度，全体用户合计另有每日上限。设置里可以看到剩余比例。额度用完或服务暂停时，App 会明确告知，并改用本机处理，到时间自动恢复；不会改走其他云服务。</li>
 <li><strong>按账号计算的额度（build 223 起）。</strong>为了让登录同一个 iCloud 账号的几台设备共用一份额度，App 取 iCloud 发给本 App 的账号记录标识（不是你的 Apple 账号本身），在本机加固定盐算出哈希，只把这个哈希发给网关。网关保留这个账号哈希与设备哈希之间的对应关系，40 天没有计量请求即删除；并保留每台设备、每个账号哈希在当日、当周、当月已经用掉的额度（只有金额），各自在周期结束时删除（最长约 32 天）。这两项记录都不含音频、文本、姓名、邮箱或 Apple 账号。设备没有登录 iCloud 时不发送账号哈希，额度只按设备计算。</li>
 <li><strong>旧版本。</strong>build 223 之前的版本还可能把数据发给 ElevenLabs、Deepgram、AssemblyAI、Groq、硅基流动、pyannoteAI、Google Gemini 与火山引擎。这些线路已于 2026-12-07 关闭，网关不再接受这些版本的请求。</li>
+</ul>
+
+<h3>中国大陆地区</h3>
+<p>App 按你的 App Store 国家或地区（尚未取得时参考设备的地区设置）判定你在中国大陆时，以下说明适用，并优先于上文中与之不同的部分：</p>
+<ul>
+<li><strong>只提供转录。</strong>中国大陆地区的增强云服务只提供转录：录后转录与录音时的实时转录。翻译、整理、总结、标题、会话辅助（含其中可选的 OpenRouter 开关）、「问这场」、自动推断说话人姓名等云端文字模型功能在中国大陆不提供。你仍可以使用本机处理，或用你自己的 API key 配置的服务商（见下）。</li>
+<li><strong>音频经过哪里、由谁处理。</strong>使用增强云服务时，录音音频（连同你设置的提示词或术语，如有）从你的设备发到开发者运营、位于中国境内（上海，腾讯云）的网关 <code>scritto-cloud.jason25417.cn</code>，由网关转给<strong>阿里云百炼（北京）</strong>处理。这个网关只连接阿里云百炼与 Apple 登录服务，不连接其他任何服务商。网关不存储音频与文本；它保留的内容与上文「网关保留什么」所列相同，记录存放在这台位于上海的服务器上，与中国大陆以外地区所用网关（Cloudflare Worker）的记录互不相通。</li>
+<li><strong>你自己的 API key。</strong>你用自己的 API key 配置的云端引擎在中国大陆照常可用：数据从你的设备直接发给你选择的服务商（可能位于中国大陆以外），适用该服务商自身的隐私政策，不经过开发者的网关。</li>
+<li><strong>留在设备上的处理。</strong>本机转录与本机人声检测（在云端转录之前找出有人声的片段）在设备上完成，数据不离开设备。</li>
 </ul>
 
 <h3>日历权限（可选）</h3>
